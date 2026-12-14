@@ -21,6 +21,7 @@ Third-party names (Mistral, Fireworks, LangChain, etc.) are **integration target
 | Model providers | [model-providers/](model-providers/) | Governed prompts before BYOK upstream (Mistral, Fireworks) |
 | Frameworks | [frameworks/](frameworks/) | LangChain, Vercel AI SDK patterns |
 | Agents | [agents/](agents/) | Coding agents and SWE (MCP pack index) |
+| Integrations | [integrations/](integrations/) | Grok Terminal UI hook spike (not verified) |
 | CI | [ci/](ci/) | Cluster posture gate |
 
 ## Quick commands

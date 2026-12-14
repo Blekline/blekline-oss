@@ -25,5 +25,6 @@ export * from "./never-share-keyword-mask.js";
 export * from "./high-risk-miss.js";
 export * from "./discovery-regex-mask.js";
 export * from "./local-mask-pipeline.js";
+export * from "./mask-placement.js";
 export * from "./azure-pii-filter.js";
 export * from "./mask-replacements.js";

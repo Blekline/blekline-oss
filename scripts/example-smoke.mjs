@@ -11,7 +11,12 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 const MANIFEST = JSON.parse(readFileSync(join(ROOT, "integrations/manifest.json"), "utf8"));
 /** C3 index-only examples (README + MCP pack table). */
-const README_ONLY_EXAMPLES = new Set(["examples/agents/mcp-pack"]);
+const README_ONLY_EXAMPLES = new Set([
+  "examples/agents/mcp-pack",
+  "examples/agents/grok-bots-webhook-act-run",
+  "examples/agents/openai-dots-governance-path",
+  "examples/agents/claude-duet-boundary",
+]);
 const errors = [];
 
 function syntaxCheckMjs(rel) {
@@ -29,7 +34,10 @@ function syntaxCheckMjs(rel) {
 for (const entry of MANIFEST.entries) {
   if (entry.tier !== "example" || !entry.examplePath) continue;
   const base = entry.examplePath;
-  if (!README_ONLY_EXAMPLES.has(base)) {
+  const verifyHooks = entry.verify ?? [];
+  const requiresEntryScript =
+    verifyHooks.includes("example:smoke") && !README_ONLY_EXAMPLES.has(base);
+  if (requiresEntryScript) {
     const hasEntry =
       existsSync(join(ROOT, base, "index.mjs")) ||
       existsSync(join(ROOT, base, "main.py")) ||
@@ -43,6 +51,8 @@ for (const entry of MANIFEST.entries) {
     if (existsSync(join(ROOT, rel))) syntaxCheckMjs(rel);
   }
 }
+
+syntaxCheckMjs("examples/agents/grok-bots-webhook-act-run/trigger-act-run.mjs");
 
 const lint = spawnSync(process.execPath, [join(ROOT, "scripts/verify-integration-examples.mjs")], {
   encoding: "utf8",

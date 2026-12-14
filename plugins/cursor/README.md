@@ -1,4 +1,6 @@
-# Blekline Cursor plugin
+# Blekline Cursor plugin (legacy alias)
+
+**Primary kit for Grok Build:** `plugins/grok-build/` (same hooks and MCP; `BLEKLINE_CLIENT_SURFACE=grok-build`).
 
 Governance for Cursor: chat mask, file/shell/tool/MCP guards, and MCP servers (`blekline` + `blekline-proxy`).
 

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "_comment": "Spike only. Rename keys to match Grok Terminal PascalCase events from xAI docs before use.",
+  "hooks": {
+    "SessionStart": [{ "command": "../../plugins/grok-build/hooks/blekline-session-start.sh" }],
+    "BeforeSubmitPrompt": [
+      { "command": "../../plugins/grok-build/hooks/blekline-mask-prompt.sh", "timeout": 5 }
+    ],
+    "BeforeReadFile": [
+      { "command": "../../plugins/grok-build/hooks/blekline-before-read-file.sh", "failClosed": true }
+    ],
+    "BeforeShellExecution": [
+      {
+        "command": "../../plugins/grok-build/hooks/blekline-before-shell-execution.sh",
+        "matcher": "curl|wget|cat|grep|type|head|tail",
+        "failClosed": true
+      }
+    ],
+    "PreToolUse": [{ "command": "../../plugins/grok-build/hooks/blekline-pre-tool-use.sh" }],
+    "BeforeMCPExecution": [
+      { "command": "../../plugins/grok-build/hooks/blekline-before-mcp-execution.sh", "failClosed": true }
+    ],
+    "AfterShellExecution": [{ "command": "../../plugins/grok-build/hooks/blekline-after-shell-execution.sh" }]
+  }
+}

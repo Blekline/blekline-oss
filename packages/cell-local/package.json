@@ -1,0 +1,30 @@
+{
+  "name": "@blekline/cell-local",
+  "version": "0.0.1",
+  "license": "Apache-2.0",
+  "description": "Run Blekline act cells on your laptop (local_job invoke)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Blekline/blekline-oss.git",
+    "directory": "packages/cell-local"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "bin": {
+    "blekline-cell": "./cli.mjs"
+  },
+  "files": [
+    "cli.mjs",
+    "lib",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node -e \"process.exit(0)\""
+  }
+}

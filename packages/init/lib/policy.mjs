@@ -3,6 +3,12 @@ import {
   maskBackendFromEntryPath,
   parseMaskBackend,
 } from "../../client-hooks/lib/mask-backend.mjs";
+import {
+  applyMaskCatalogToPolicy,
+  defaultMaskPlacementForBackend,
+  parseMaskPlacement,
+  parseMaskProvider,
+} from "../../client-hooks/lib/mask-provider.mjs";
 
 const BANKING_AGENT_PRESET = {
   preset: "banking-agent",
@@ -31,6 +37,10 @@ export function defaultPolicyJson(opts = {}) {
               nativeChat: "block_and_clipboard",
               silentAutoSend: false,
             },
+            "grok-build": {
+              nativeChat: "block_and_clipboard",
+              silentAutoSend: false,
+            },
             codex: {
               nativeChat: "block",
               silentAutoSend: "ingress_responses",
@@ -51,6 +61,10 @@ export function defaultPolicyJson(opts = {}) {
               nativeChat: "block_and_clipboard",
               silentAutoSend: false,
             },
+            "grok-build": {
+              nativeChat: "block_and_clipboard",
+              silentAutoSend: false,
+            },
             codex: {
               nativeChat: "block",
               silentAutoSend: "ingress_responses",
@@ -62,7 +76,14 @@ export function defaultPolicyJson(opts = {}) {
           },
         };
 
-  return applyMaskBackendToPolicy(base, backend);
+  const withBackend = applyMaskBackendToPolicy(base, backend);
+  const placement =
+    parseMaskPlacement(opts.maskPlacement) ?? defaultMaskPlacementForBackend(backend);
+  const provider = parseMaskProvider(opts.maskProvider) ?? null;
+  return applyMaskCatalogToPolicy(withBackend, {
+    maskPlacement: placement,
+    ...(provider ? { maskProvider: provider } : {}),
+  });
 }
 
 export function bankingAgentImportHint(apiUrl = "https://app.blekline.com") {

@@ -15,3 +15,9 @@ export function parseClientSurfaceFromEnv(
   if (v && isClientSurface(v)) return v;
   return fallback;
 }
+
+/** Dashboard bucketing until Cursor app sunset (Grok Build + Cursor share IDE ingress charts). */
+export function clientSurfaceAnalyticsBucket(surface: ClientSurface): ClientSurface {
+  if (surface === "grok-build") return "cursor";
+  return surface;
+}

@@ -17,7 +17,8 @@
     ".": "./index.mjs",
     "./local-mask": "./lib/local-mask.mjs",
     "./notices": "./lib/notices.mjs",
-    "./mask-backend": "./lib/mask-backend.mjs"
+    "./mask-backend": "./lib/mask-backend.mjs",
+    "./mask-provider": "./lib/mask-provider.mjs"
   },
   "files": [
     "index.mjs",

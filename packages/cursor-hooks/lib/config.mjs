@@ -4,6 +4,7 @@ import {
   cursorHookFieldsForMaskBackend,
   parseMaskBackend,
 } from "@blekline/client-hooks/mask-backend";
+import { parseMaskPlacement, parseMaskProvider } from "@blekline/client-hooks/mask-provider";
 
 const PLACEHOLDER_TOKEN = "blw_replace_with_workspace_token";
 const DEFAULT_API_URL = "https://app.blekline.com";
@@ -180,6 +181,8 @@ export function loadCursorHookConfig(cwd = process.cwd()) {
   );
   const maskBackend =
     policyBackend ?? (promptMaskSource === "cloud" ? "hosted" : "local");
+  const maskPlacement = parseMaskPlacement(policyJson?.maskPlacement);
+  const maskProvider = parseMaskProvider(policyJson?.maskProvider);
   const backendFields = cursorHookFieldsForMaskBackend(maskBackend, {
     apiUrl,
     sidecarUrl:
@@ -255,6 +258,8 @@ export function loadCursorHookConfig(cwd = process.cwd()) {
     promptGuardMode,
     promptMaskSource,
     maskBackend,
+    maskPlacement,
+    maskProvider,
     sidecarUrl: backendFields.sidecarUrl,
     sidecarAuth,
     failClosed,
