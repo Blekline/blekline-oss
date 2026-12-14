@@ -6,6 +6,7 @@ import { execSync } from "node:child_process";
 
 const FILTERS = [
   "@blekline/contracts",
+  "@blekline/cell-local",
   "@blekline/client",
   "@blekline/client-hooks",
   "@blekline/mcp-server",
