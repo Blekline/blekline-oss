@@ -36,7 +36,7 @@ jobs:
             echo "Skipping $provider — add BLEKLINE_WORKSPACE_TOKEN secret for live mask smoke."
           fi
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.enabled.outputs.enabled == 'true'
 
       - uses: pnpm/action-setup@v4
