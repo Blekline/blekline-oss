@@ -1,0 +1,46 @@
+name: npm-cell-local-publish
+
+# F7 wedge: publish @blekline/cell-local without full OSS tag release.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: npm-cell-local-publish
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+          cache: "pnpm"
+          cache-dependency-path: pnpm-lock.yaml
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Verify not already published
+        run: |
+          set -euo pipefail
+          ver=$(pnpm --filter @blekline/cell-local exec node -p "require('./package.json').version")
+          if npm view "@blekline/cell-local@${ver}" version 2>/dev/null; then
+            echo "::error::@blekline/cell-local@${ver} already on npm"
+            exit 1
+          fi
+          echo "Will publish @blekline/cell-local@${ver}"
+
+      - name: Publish @blekline/cell-local
+        run: pnpm --filter @blekline/cell-local publish --access public --no-git-checks
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
