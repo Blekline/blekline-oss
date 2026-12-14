@@ -23,11 +23,17 @@ pnpm --filter @blekline/cluster-posture test
 pnpm test:cluster-posture:e2e
 
 if command -v python3 >/dev/null; then
-  python3 -m pip install --upgrade pip
+  PY_VENV="$(mktemp -d)/oss-ci-venv"
+  python3 -m venv "$PY_VENV"
+  # shellcheck disable=SC1091
+  source "$PY_VENV/bin/activate"
+  python -m pip install --upgrade pip
   pip install -e "./packages/client-python[dev]"
   pytest packages/client-python/tests -q
-  python3 -m pip install pip-audit
+  pip install pip-audit
   pip-audit
+  deactivate
+  rm -rf "$(dirname "$PY_VENV")"
 fi
 
 echo "oss-ci-local: OK"
