@@ -7,9 +7,9 @@ Full docs: [app.blekline.com/docs](https://app.blekline.com/docs).
 
 | Depth | Surfaces | What we ship in this repo |
 | ----- | -------- | ------------------------- |
-| **A** | Cursor, Codex | MCP + `@blekline/mcp-proxy`, hooks (`*.example`), hook smokes, Platform path in README |
+| **C** | CLI, CI, SDK, init | [`cli/README.md`](../cli/README.md), `createCellRun`, `ci/` gate, `example:smoke`, cluster posture optional — **ICP production path** |
+| **A** | Cursor, Codex | MCP + `@blekline/mcp-proxy`, hooks (`*.example`), hook smokes — **adoption guardrails** |
 | **B** | Claude Code, Desktop, Copilot, Continue, VS Code ext | MCP (+ proxy), `tools/list` verify, README parity |
-| **C** | CLI, CI, SDK examples | [`cli/README.md`](../cli/README.md), `createCellRun`, `example:smoke`, cluster posture optional |
 
 **Tiers:** `verified` (committed config + verify scripts) vs `example` (pattern under [`examples/`](../examples/) with static `example:smoke`).
 
@@ -17,10 +17,11 @@ Full docs: [app.blekline.com/docs](https://app.blekline.com/docs).
 
 | Surface | Path | Depth | `BLEKLINE_CLIENT_SURFACE` | Docs |
 |---------|------|-------|---------------------------|------|
-| Init | `npx @blekline/init` | C | per client | [Overview](https://app.blekline.com/docs) |
+| Init | `npx @blekline/init` | C | per client | [Run first workflow](https://app.blekline.com/docs/workflows-and-runs) |
 | CLI / SDK | [`cli/`](../cli/) | C | `sdk` | [Workflows and runs](https://app.blekline.com/docs/workflows-and-runs) |
 | CI / CD | [`ci/`](../ci/) | C | `sdk` | [Connect clients](https://app.blekline.com/docs/connect-clients) |
-| Cursor | [`.cursor/mcp.json.example`](../.cursor/mcp.json.example) | A | `cursor` | [MCP Cursor](https://app.blekline.com/docs/mcp/cursor) |
+| Grok Build | [`plugins/grok-build/`](../plugins/grok-build/) + [`.cursor/mcp.json.example`](../.cursor/mcp.json.example) | A | `grok-build` | [MCP Grok Build](https://app.blekline.com/docs/mcp/grok-build) |
+| Cursor (compat) | [`.cursor/mcp.json.example`](../.cursor/mcp.json.example) | A | `cursor` | [MCP Cursor](https://app.blekline.com/docs/mcp/cursor) |
 | Codex | [`.codex/config.toml.example`](../.codex/config.toml.example) | A | `codex` | [MCP Codex](https://app.blekline.com/docs/mcp/codex) |
 | Claude Code | [`.claude/settings.json.example`](../.claude/settings.json.example) | B | `claude-code` | [Connect clients](https://app.blekline.com/docs/connect-clients) |
 | GitHub Copilot | [`.vscode/mcp.json.example`](../.vscode/mcp.json.example) | B | `github-copilot` | [Connect clients](https://app.blekline.com/docs/connect-clients) |
@@ -39,6 +40,9 @@ Full docs: [app.blekline.com/docs](https://app.blekline.com/docs).
 | `example-open-swe` | [`examples/agents/open-swe`](../examples/agents/open-swe) | workflows-and-runs |
 | `example-hermes` | [`examples/agents/hermes-agent`](../examples/agents/hermes-agent) | connect-clients |
 | `example-mcp-pack` | [`examples/agents/mcp-pack`](../examples/agents/mcp-pack) | connect-clients |
+| `example-grok-bots` | [`examples/agents/grok-bots-webhook-act-run`](../examples/agents/grok-bots-webhook-act-run) | integrations/proactive-agents |
+| `example-openai-dots` | [`examples/agents/openai-dots-governance-path`](../examples/agents/openai-dots-governance-path) | integrations/proactive-agents |
+| `example-claude-duet` | [`examples/agents/claude-duet-boundary`](../examples/agents/claude-duet-boundary) | integrations/proactive-agents |
 
 Print steps: `npx @blekline/init --example mistral`
 

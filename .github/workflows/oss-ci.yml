@@ -23,6 +23,8 @@ jobs:
       - run: test -f pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
 
+      - run: pnpm verify:oss-wedge
+
       - run: pnpm build:packages
 
       - run: pnpm verify:integrations

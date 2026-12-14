@@ -3,15 +3,18 @@ set -euo pipefail
 DIR="$(cd "$(dirname "$0")" && pwd)"
 SCRIPT="before-mcp-execution.mjs"
 BIN="blekline-cursor-before-mcp"
-# Monorepo checkout
+# Monorepo checkout (cd to repo root so workspace packages resolve)
 if [[ -f "${DIR}/../../packages/cursor-hooks/${SCRIPT}" ]]; then
-  exec node "${DIR}/../../packages/cursor-hooks/${SCRIPT}"
+  REPO="$(cd "${DIR}/../.." && pwd)"
+  cd "${REPO}"
+  exec node "${REPO}/packages/cursor-hooks/${SCRIPT}"
 fi
 # Walk up for packages/cursor-hooks (plugin or nested hooks dir)
 parent="${DIR}"
 for _ in 1 2 3 4 5 6 7 8; do
   parent="$(cd "${parent}/.." && pwd)"
   if [[ -f "${parent}/packages/cursor-hooks/${SCRIPT}" ]]; then
+    cd "${parent}"
     exec node "${parent}/packages/cursor-hooks/${SCRIPT}"
   fi
 done

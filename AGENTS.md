@@ -1,6 +1,6 @@
 # Blekline — agent onboarding
 
-Production execution platform — clients, contracts, and agent ingress; connect agents, publish policy, start act runs. Cells run on the hosted control plane.
+Production **execution platform**: publish runtime policy, connect surfaces, start **act runs**. Cells run on the hosted control plane or in customer clusters (Platform Production).
 
 ## Start (headless)
 
@@ -12,16 +12,20 @@ export BLEKLINE_CLIENT_SURFACE="sdk"
 pnpm demo:mcp-smoke
 ```
 
+**First product step:** `npx @blekline/init` → [`examples/cells/first-act-run/`](examples/cells/first-act-run/) → confirm `compileHash` on a run row.
+
 ## Connect a client
 
-See [`integrations/README.md`](integrations/README.md) and [`integrations/manifest.json`](integrations/manifest.json).
+See [`integrations/README.md`](integrations/README.md) and [`integrations/manifest.json`](integrations/manifest.json). Production ICP is **depth C** (CLI, CI, SDK act runs) before IDE guardrails (depth A).
 
 | Priority | Path |
 |----------|------|
+| Init | `npx @blekline/init` |
 | CLI / SDK | `cli/` |
 | CI gate | `ci/` |
 | Claude Code | `.claude/settings.json.example` (permissions + MCP) |
-| Cursor | `.cursor/mcp.json.example` |
+| Grok Build (primary) | `plugins/grok-build/` or `.cursor/mcp.json.example` |
+| Cursor app (legacy) | `.cursor/mcp.json.example` |
 | VS Code / Copilot / Continue | `.vscode/` |
 | Claude Desktop | `config/claude_desktop_config.json.example` |
 | Codex | `.codex/config.toml.example` |
@@ -44,11 +48,13 @@ Category index: [`examples/README.md`](examples/README.md). First act run: `exam
 ```bash
 pnpm verify:integrations
 pnpm example:smoke
+pnpm pre-push:webapp      # before pushing webapp/docs changes
+pnpm pre-push:integrations
 ```
 
 ## Docs
 
-https://app.blekline.com/docs
+https://app.blekline.com/docs — spine: workflows-and-runs, runtime-policy, connect-clients, concepts.
 
 ## Packages
 
@@ -60,6 +66,7 @@ https://app.blekline.com/docs
 - `@blekline/llamaindex` — LlamaIndex TS helpers (Apache-2.0)
 - `@blekline/contracts` — schemas + local enforce (Apache-2.0)
 - `@blekline/init` — one-shot client wiring (`npx @blekline/init`)
+- `@blekline/cell-local` — laptop act runner (`npx @blekline/cell-local run`)
 - `@blekline/cursor-hooks` / `@blekline/codex-hooks` — IDE hook packages (AGPL-3.0)
 - `@blekline/claude-sdk` — Claude ingress SDK (Apache-2.0)
 - `@blekline/client-hooks` — shared hook utilities (Apache-2.0)

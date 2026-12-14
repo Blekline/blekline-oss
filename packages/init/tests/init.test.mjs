@@ -53,6 +53,22 @@ describe("@blekline/init", () => {
     assert.match(text, /integrations\/mistral-stack/);
   });
 
+  it("writes mask placement when --mask-provider is set", () => {
+    mkdirSync(tmpRoot, { recursive: true });
+    const dir = mkdtempSync(join(tmpRoot, "provider-"));
+    const pathWritten = writePolicyStub({
+      workspaceRoot: dir,
+      force: true,
+      maskBackend: "hosted",
+      maskProvider: "azure_language",
+    });
+    const json = JSON.parse(readFileSync(pathWritten, "utf8"));
+    assert.equal(json.maskBackend, "hosted");
+    assert.equal(json.maskPlacement, "blekline_hosted_azure");
+    assert.equal(json.maskProvider, "azure_language");
+    rmSync(dir, { recursive: true, force: true });
+  });
+
   it("writes banking-agent preset with sidecar backend", () => {
     mkdirSync(tmpRoot, { recursive: true });
     const dir = mkdtempSync(join(tmpRoot, "banking-"));

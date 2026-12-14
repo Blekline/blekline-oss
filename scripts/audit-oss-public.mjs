@@ -160,7 +160,11 @@ function walk(dir, files = [], relBase = "") {
   return files;
 }
 
+/** Private GTM config — never copied to OSS (see sync-oss-repo `config/outreach` skip). */
+const AUDIT_SKIP_FORBIDDEN_PREFIXES = ["config/outreach/"];
+
 function isForbiddenPath(rel) {
+  if (AUDIT_SKIP_FORBIDDEN_PREFIXES.some((p) => rel.startsWith(p))) return false;
   const parts = rel.split("/");
   return FORBIDDEN_PATHS.some((f) => parts.includes(f) || rel === f || rel.endsWith(`/${f}`));
 }

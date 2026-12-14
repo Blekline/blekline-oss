@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 import { detectClients } from "./lib/detect.mjs";
 import { bankingAgentImportHint, defaultPolicyJson } from "./lib/policy.mjs";
 import { maskBackendFromEntryPath, parseMaskBackend } from "../client-hooks/lib/mask-backend.mjs";
+import { parseMaskPlacement, parseMaskProvider } from "../client-hooks/lib/mask-provider.mjs";
 
 const require = createRequire(import.meta.url);
 
@@ -46,6 +47,8 @@ export function writePolicyStub(opts) {
         defaultPolicyJson({
           entryPath: opts.entryPath,
           maskBackend: opts.maskBackend,
+          maskPlacement: opts.maskPlacement,
+          maskProvider: opts.maskProvider,
           preset: opts.preset,
         }),
         null,
@@ -63,8 +66,10 @@ export function printNextSteps(detected, opts = {}) {
   lines.push("  1. Sign up + API key: https://app.blekline.com/auth/signup");
   lines.push("     https://app.blekline.com/docs/api-keys");
   lines.push("  2. Publish runtime policy: https://app.blekline.com/docs/runtime-policy");
-  lines.push("  3. First act run: https://app.blekline.com/docs/workflows-and-runs");
-  lines.push("     node examples/cells/first-act-run/index.mjs (set BLEKLINE_WORKSPACE_TOKEN, BLEKLINE_WORKFLOW_ID)");
+  lines.push("  3. Local act cell: https://app.blekline.com/docs/local-cell");
+  lines.push("     npx @blekline/cell-local run (BLEKLINE_WORKSPACE_TOKEN, BLEKLINE_WORKFLOW_ID, Docker)");
+  lines.push("  4. Hosted act run: https://app.blekline.com/docs/workflows-and-runs");
+  lines.push("     node examples/cells/first-act-run/index.mjs");
   lines.push("");
   if (opts.preset === "banking-agent") {
     lines.push("Banking-agent preset:");
@@ -146,11 +151,15 @@ if (isMain) {
     preset === "banking-agent"
       ? parseMaskBackend(argValue("--mask-backend")) ?? "sidecar"
       : parseMaskBackend(argValue("--mask-backend")) ?? undefined;
+  const maskPlacement = parseMaskPlacement(argValue("--mask-placement")) ?? undefined;
+  const maskProvider = parseMaskProvider(argValue("--mask-provider")) ?? undefined;
   const written = writePolicyStub({
     workspaceRoot: root,
     force: process.argv.includes("--force"),
     entryPath,
     maskBackend,
+    maskPlacement,
+    maskProvider,
     preset,
   });
   if (written) console.log(`Wrote ${written}`);

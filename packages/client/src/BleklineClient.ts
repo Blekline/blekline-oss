@@ -147,6 +147,14 @@ export class BleklineClient {
     ok: true;
     run: { id: string; compileHash: string | null; status: string; workflowId: string | null };
     requiresCell: boolean;
+    localCellInvoke?: {
+      image: string;
+      env: Record<string, string>;
+      compileHash: string;
+      intentId: string;
+      assignToken: string;
+      lifecycleBearer: string;
+    } | null;
   }> {
     const headers = buildHeaders({
       workspaceToken: this.workspaceToken,
@@ -158,6 +166,19 @@ export class BleklineClient {
       method: "POST",
       headers,
       body: JSON.stringify(body),
+    });
+  }
+
+  /** Laptop placement (`blekline-local`). Returns `localCellInvoke` when the deployment enables local cells. */
+  async createLocalActCellRun(
+    body: CreateCellRunRequest & { workflowId: string }
+  ): Promise<Awaited<ReturnType<BleklineClient["createCellRun"]>>> {
+    return this.createCellRun({
+      ...body,
+      clusterId: "blekline-local",
+      cellProfileId: body.cellProfileId ?? "blekline-local-dev",
+      executionTier: body.executionTier ?? "act",
+      toolCall: body.toolCall ?? true,
     });
   }
 

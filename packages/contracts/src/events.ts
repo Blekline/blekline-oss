@@ -8,7 +8,9 @@ export const eventIngestSchema = z.object({
   riskTier: z.enum(["low", "medium", "high"]).optional(),
   sourceHost: z.string().max(253).optional(),
   action: z.string().max(48).optional(),
-  maskProvider: z.enum(["azure", "fallback_local"]).optional(),
+  maskProvider: z
+    .enum(["azure", "comprehend", "customer_http", "fallback_local", "fast_local"])
+    .optional(),
   maskPhase: z.string().max(48).optional(),
   clientSurface: z.enum(CLIENT_SURFACES).optional(),
   modelProvider: z.enum(["anthropic", "openai", "google", "xai", "cursor", "unknown"]).optional(),

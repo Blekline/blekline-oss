@@ -11,6 +11,7 @@ export const createCellRunRequestSchema = z.object({
   cellProfileId: z.string().max(120).optional(),
   region: z.string().max(64).optional(),
   modelId: z.string().max(120).optional(),
+  idempotencyKey: z.string().min(8).max(128).optional(),
 });
 
 export type CreateCellRunRequest = z.infer<typeof createCellRunRequestSchema>;
@@ -20,3 +21,14 @@ export const defaultActCellRunRequest: CreateCellRunRequest = {
   executionTier: "act",
   toolCall: true,
 };
+
+export const localCellInvokeSchema = z.object({
+  image: z.string().min(1),
+  env: z.record(z.string(), z.string()),
+  compileHash: z.string().min(1),
+  intentId: z.string().min(1),
+  assignToken: z.string().min(16),
+  lifecycleBearer: z.string().min(32),
+});
+
+export type LocalCellInvoke = z.infer<typeof localCellInvokeSchema>;

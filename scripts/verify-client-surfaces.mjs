@@ -13,6 +13,7 @@ const server = join(ROOT, "packages/mcp-server/dist/index.js");
 
 const ALLOWED = new Set([
   "cursor",
+  "grok-build",
   "claude-desktop",
   "claude-code",
   "codex",
