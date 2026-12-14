@@ -136,6 +136,15 @@ function runOptionalInit(pkgName, binFile, cwd) {
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
 if (isMain) {
+  if (process.argv.includes("--help") || process.argv.includes("-h")) {
+    console.log(`Usage: npx @blekline/init [--cwd <dir>] [--example <id>] [--preset banking-agent] [--force]
+Options:
+  --help, -h          Print this message (does not write .blekline/policy.json)
+  --example <id>      Print steps for an integrations/manifest example entry
+  --cursor-hooks      Run @blekline/cursor-hooks init after writing policy stub
+  --codex-hooks       Run @blekline/codex-hooks init after writing policy stub`);
+    process.exit(0);
+  }
   const exampleId = argValue("--example");
   if (exampleId) {
     console.log(printExampleSteps(exampleId));

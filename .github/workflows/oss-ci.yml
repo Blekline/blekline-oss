@@ -25,7 +25,12 @@ jobs:
 
       - run: pnpm verify:oss-wedge
 
+      - name: Remove accidental init policy stub from repo root
+        run: rm -f .blekline/policy.json .blekline/mcp.env
+
       - run: pnpm build:packages
+
+      - run: rm -f .blekline/policy.json .blekline/mcp.env
 
       - run: pnpm verify:integrations
 
