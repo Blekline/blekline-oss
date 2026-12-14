@@ -108,6 +108,13 @@ MCP tools: `blekline_mask_prompt` · `blekline_evaluate_tool_call` · `blekline_
 | ------- | ---- |
 | `@blekline/cluster-posture` | Static K8s scan before [spin up cells](https://app.blekline.com/docs/spin-up-cells) |
 
+### Local laptop cell
+
+| Artifact | Role |
+| -------- | ---- |
+| `@blekline/cell-local` | CLI: `run` / `doctor` against published policy ([local cell docs](https://app.blekline.com/docs/local-cell)) |
+| `ghcr.io/blekline/act-cell-local` | Public job-only runner image ([Dockerfile](deploy/docker/act-cell-local/)); publish via [act-cell-local-image](.github/workflows/act-cell-local-image.yml) on **this repo** only |
+
 ## Examples
 
 Category index: [examples/README.md](examples/README.md) (cells, ingress, model providers, frameworks, agents, CI). Mistral and Fireworks samples are required integration examples.

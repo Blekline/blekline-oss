@@ -1,14 +1,19 @@
-# act-cell-local (public image)
+# act-cell-local (public container image)
 
-Job-only act runner for laptop placement (`clusterId: blekline-local`). No assign worker, Redis, or pool operator token.
+Job-only act runner for laptop placement (`clusterId: blekline-local`). No warm pool, Redis, or operator tokens in the image.
 
-**Build (operator):**
+**Image:** `ghcr.io/blekline/act-cell-local:latest`  
+**Build source:** [blekline-oss](https://github.com/Blekline/blekline-oss) (`deploy/docker/act-cell-local/`)  
+**Docs:** https://app.blekline.com/docs/local-cell
 
-```bash
-docker build -t ghcr.io/blekline/act-cell-local:latest deploy/docker/act-cell-local
-```
+## Contents (intentionally minimal)
 
-**Run:** env from `POST /api/workspace/cell-runs` → `localCellInvoke` (`@blekline/cell-local run` sets these).
+- Alpine + `curl` + `local-runner.sh` only
+- No monorepo sources, branding assets, or internal runbooks
+
+## Run
+
+Env comes from `POST /api/workspace/cell-runs` → `localCellInvoke` (or `@blekline/cell-local run`).
 
 | Env | Source |
 |-----|--------|
@@ -20,4 +25,4 @@ docker build -t ghcr.io/blekline/act-cell-local:latest deploy/docker/act-cell-lo
 | `BLEKLINE_LIFECYCLE_BEARER` | invoke `lifecycleBearer` |
 | `COMPILE_HASH` | invoke `compileHash` (optional logging) |
 
-Private fleet image: `deploy/docker/blekline-act-cell` (warm pool + operator token).
+Private fleet image `ghcr.io/blekline/blekline-act-cell` is not published from this Dockerfile.
