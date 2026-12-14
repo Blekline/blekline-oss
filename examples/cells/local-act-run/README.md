@@ -2,6 +2,11 @@
 
 Run a governed act on your laptop via `@blekline/cell-local`.
 
+## Platform path
+
+1. Publish [runtime policy](https://app.blekline.com/docs/runtime-policy) and a workflow.
+2. Run an act via [workflows and runs](https://app.blekline.com/docs/workflows-and-runs) (local placement uses `BLEKLINE_LOCAL_CELL_ENABLED` on the API).
+
 ```bash
 export BLEKLINE_WORKSPACE_TOKEN=blw_...
 export BLEKLINE_WORKFLOW_ID=wf_...

@@ -2,6 +2,10 @@
 
 **Tier:** example (pattern only)
 
+## Platform path
+
+Use with [runtime policy](https://app.blekline.com/docs/runtime-policy) and hosted or sidecar [workflows and runs](https://app.blekline.com/docs/workflows-and-runs) when wiring mask placement for agents.
+
 Shows how **deployment path** (`maskBackend`) and **placement** (`maskPlacement` / `maskProvider`) work together without implying Bedrock or BYO HTTP is live on SaaS until registry flip.
 
 ## Defaults (no change for existing installs)
