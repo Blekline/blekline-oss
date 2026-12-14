@@ -14,7 +14,6 @@ const FILTERS = [
   "@blekline/cursor-hooks",
   "@blekline/init",
   "@blekline/cluster-posture",
-  "@blekline/nhim-audit",
 ];
 
 function npmVersionPublished(name, version) {
