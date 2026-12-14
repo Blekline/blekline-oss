@@ -52,9 +52,15 @@ if (!listing.includes("/local-runner.sh")) {
 const inspect = JSON.parse(run("docker", ["inspect", image]))[0];
 const labels = inspect?.Config?.Labels ?? {};
 const source = labels["org.opencontainers.image.source"] || "";
-if (!source.includes("blekline-oss")) {
+const buildUrl = labels["org.opencontainers.image.url"] || "";
+if (!source.includes("Blekline/act-cell-local")) {
   errors.push(
-    `org.opencontainers.image.source must reference blekline-oss (got: ${source || "(missing)"})`,
+    `org.opencontainers.image.source must reference Blekline/act-cell-local (got: ${source || "(missing)"})`,
+  );
+}
+if (!buildUrl.includes("blekline-oss")) {
+  errors.push(
+    `org.opencontainers.image.url must reference blekline-oss Dockerfile (got: ${buildUrl || "(missing)"})`,
   );
 }
 
