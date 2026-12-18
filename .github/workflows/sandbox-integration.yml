@@ -39,7 +39,7 @@ jobs:
       - uses: actions/checkout@v4
         if: steps.enabled.outputs.enabled == 'true'
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         if: steps.enabled.outputs.enabled == 'true'
         with:
           version: 9.15.4
