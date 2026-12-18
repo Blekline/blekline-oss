@@ -44,7 +44,7 @@ jobs:
         with:
           version: 9.15.4
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: steps.enabled.outputs.enabled == 'true'
         with:
           node-version: "22"
